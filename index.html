@@ -2987,8 +2987,10 @@ const DB_VERSION = '20261031';
     if(parsed.henkyoku){ HENKYOKU_BASE.clear(); parsed.henkyoku.forEach(b=> HENKYOKU_BASE.add(b)); }
     if(parsed.zeroProb){ ZERO_PROB_BASE.clear(); parsed.zeroProb.forEach(b=> ZERO_PROB_BASE.add(b)); }
     if(parsed.defaultRequest != null){ const el = document.getElementById('generalRequest'); if(el) el.value = parsed.defaultRequest; }
-    if(parsed.logoImage){ window.LOGO_IMG = parsed.logoImage; window._DB_LOGO_IMG = parsed.logoImage; }
-    if(parsed.micImage){ window.MIC_IMG = parsed.micImage; window._DB_MIC_IMG = parsed.micImage; }
+    // 画像は50KB(base64)以下のもののみ復元。それ以上はHTMLに埋め込み済みの画像を使う
+    const MAX_IMG_B64 = 50 * 1024;
+    if(parsed.logoImage && parsed.logoImage.length <= MAX_IMG_B64){ window.LOGO_IMG = parsed.logoImage; }
+    if(parsed.micImage && parsed.micImage.length <= MAX_IMG_B64){ window.MIC_IMG = parsed.micImage; }
     renderAll();
   }catch(e){}
 })();

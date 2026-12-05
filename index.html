@@ -2987,8 +2987,8 @@ const DB_VERSION = '20261031';
     if(parsed.henkyoku){ HENKYOKU_BASE.clear(); parsed.henkyoku.forEach(b=> HENKYOKU_BASE.add(b)); }
     if(parsed.zeroProb){ ZERO_PROB_BASE.clear(); parsed.zeroProb.forEach(b=> ZERO_PROB_BASE.add(b)); }
     if(parsed.defaultRequest != null){ const el = document.getElementById('generalRequest'); if(el) el.value = parsed.defaultRequest; }
-    if(parsed.logoImage){ window.LOGO_IMG = parsed.logoImage; }
-    if(parsed.micImage){ window.MIC_IMG = parsed.micImage; }
+    if(parsed.logoImage){ window.LOGO_IMG = parsed.logoImage; window._DB_LOGO_IMG = parsed.logoImage; }
+    if(parsed.micImage){ window.MIC_IMG = parsed.micImage; window._DB_MIC_IMG = parsed.micImage; }
     renderAll();
   }catch(e){}
 })();
@@ -3113,8 +3113,8 @@ document.getElementById('dbSaveBtn').addEventListener('click', ()=>{
       henkyoku: [...HENKYOKU_BASE],
       zeroProb: [...ZERO_PROB_BASE],
       defaultRequest: reqVal,
-      logoImage: window.MIC_IMG ? window.LOGO_IMG : undefined,
-      micImage: window.MIC_IMG || undefined
+      logoImage: window._DB_LOGO_IMG || undefined,
+      micImage: window._DB_MIC_IMG || undefined
     };
     localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(data));
     const msg = document.getElementById('dbSaveMsg');
